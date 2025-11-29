@@ -1,0 +1,12 @@
+@model RestaurantReviews.Module.ViewModels.RestaurantPartViewModel
+
+<div class="restaurant-details">
+    @if (!string.IsNullOrEmpty(Model.PictureUrl))
+    {
+        <img src="@Model.PictureUrl" alt="@Model.Name" style="max-width: 100%; border-radius: 8px; margin-bottom: 15px;" />
+    }
+    <p><strong>Name:</strong> @Model.Name</p>
+    <p><strong>Address:</strong> @Model.Address</p>
+    <p><strong>Description:</strong> @Model.Description</p>
+    <p><strong>Rating:</strong> @Model.Rating / 5</p>
+</div>

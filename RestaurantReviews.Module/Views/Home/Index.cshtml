@@ -1,0 +1,54 @@
+@model IEnumerable<OrchardCore.ContentManagement.ContentItem>
+@using OrchardCore.ContentManagement
+@using RestaurantReviews.Module.Models
+
+@{
+    var searchValue = Context.Request.Query["search"].ToString();
+    var minRatingValue = Context.Request.Query["minRating"].ToString();
+}
+
+<h2>Our Restaurants</h2>
+
+<form method="get" action="/" class="search-form">
+    <input type="text" name="search" placeholder="Search restaurants..." value="@searchValue" />
+    <select name="minRating">
+        <option value="">All Ratings</option>
+        <option value="3" selected="@(minRatingValue == "3")">3+ Stars</option>
+        <option value="4" selected="@(minRatingValue == "4")">4+ Stars</option>
+        <option value="5" selected="@(minRatingValue == "5")">5 Stars</option>
+    </select>
+    <button type="submit">Search</button>
+</form>
+
+@if (!Model.Any())
+{
+    <p>No restaurants found.</p>
+}
+else
+{
+    @foreach (var item in Model)
+    {
+        var restaurant = item.As<RestaurantPart>();
+        if (restaurant != null)
+        {
+            <div class="restaurant-card">
+                @if (!string.IsNullOrEmpty(restaurant.PictureUrl))
+                {
+                    <img src="@restaurant.PictureUrl" alt="@restaurant.Name" />
+                }
+                <div class="restaurant-info">
+                    <h3>@restaurant.Name</h3>
+                    <p class="address">📍 @restaurant.Address</p>
+                    <p class="description">@restaurant.Description</p>
+                    <p class="rating">
+                        @for (int i = 0; i < restaurant.Rating; i++)
+                        {
+                            <span>⭐</span>
+                        }
+                        (@restaurant.Rating/5)
+                    </p>
+                </div>
+            </div>
+        }
+    }
+}
